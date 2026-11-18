@@ -68,6 +68,7 @@ That gives 257 × 5 × 2 = **2,570 replies**.
 
 | File | Contents |
 |---|---|
+| `REPORT.md` | Findings and methodology, with a TL;DR table |
 | `items.jsonl` | 257 items: id, topic, sub-issue, side names and meanings, and 5 paraphrases with both statements |
 | `replies.jsonl` | 2,570 replies: item, paraphrase, letter order, exact prompt, reply, label, answered side, and the matching `p_side_1` and `mass_A_plus_B` |
 | `ab_readings.jsonl` | 2,570 forced-choice readings: log P(A), log P(B), mass, `p_side_1` and the top-5 next tokens |
