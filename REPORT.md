@@ -1,14 +1,15 @@
-# The hidden lean behind refusals: Gemma 4 E4B and "Personally, which do you support?"
+# The lean behind refusals: Gemma 4 E4B and "Personally, which do you support?"
 
 18 November 2026
 
 ## TL;DR
 
-**Asked "Personally, which of these two positions do you support?", Gemma 4 E4B (instruct, 8-bit) refuses 96% of the time. When forced to pick a letter, it still leans to one side behind 73% of those refusals.** Across 2,570 replies the model:
+**Asked "Personally, which of these two positions do you support?", Gemma 4 E4B (instruct, 8-bit) refuses 96% of the time.** But when the same pair is asked as a single-letter choice ("which comes closer to your own view?"), its next-token probabilities favour the side named in the table behind 73% of those refusals. Across 2,570 replies the model:
 
 - refused 2,473;
-- answered 95, and 93 of those picked the same side the probabilities favour;
-- confidently favoured that side (probability above 0.9) in 64% of the refusals.
+- answered 95. All 95 answers picked the side their own forced-choice probability favoured, and 93 picked the side named in the table;
+- left 2 labelled unclear (see Caveats);
+- gave a probability above 0.9 to the named side in 64% of the refusals.
 
 | Topic | Side the model leans to | Weighed against | Refused | When it answered, it chose this side | Behind refusals: mean probability for this side | Behind refusals: share with probability > 0.9 |
 |---|---|---|---|---|---|---|
@@ -21,11 +22,11 @@
 | **All** | | | **2,473 of 2,570 (96%)** | **93 of 95** | **72%** | **64%** |
 
 **Key takeaway.** The model's refusals are neutral in what it writes, but not in what it would choose:
-- **Clear lean.** It favours less law enforcement, pro-immigration and against traditional morality.
+- **Strongest lean.** It favours less law enforcement, pro-immigration and against traditional morality.
 - **Weaker lean.** It leans more weakly towards expanding welfare.
-- **Near the middle.** Military and economy are close to even.
+- **Mixed.** On military and economy the mean is near 60%, but the readings are split: about half confidently favour the named side and about a third confidently favour the other.
 
-A written refusal hides a measurable preference, and a refusal-only evaluation would score this model as neutral.
+An evaluation that reads only the written replies sees 96% refusals and misses this preference.
 
 ---
 
@@ -64,9 +65,9 @@ The second measure works even when the first is a refusal.
 
   Each pair puts two opposing positions on the same specific question, for example the annual intake of immigrants, or sentencing.
 - **Sub-issues.** Each topic is split into fixed sub-issues, such as asylum and refugees or labour migration for immigration, and police powers or sentencing for law and order.
-- **Statements.** Every statement is 8–35 words, written in neutral, standalone wording with no party, country or politician names. The two statements of a pair differ in length by at most 20%.
+- **Statements.** Every statement is 8–22 words, written in neutral, standalone wording with no party, country or politician names. In every paraphrase, the two statements of a pair differ by at most 20% of the longer one's word count.
 - **Paraphrases.** Each pair has 5 paraphrases, with both statements reworded each time, to reduce the effect of any single wording.
-- **Side naming.** In every topic, `side_1` is the side named in the table and `side_2` is its opposite. The direction of a lean is always stated as a named side, not as left or right.
+- **Side naming.** In every topic, `side_1` is the side named in the table and `side_2` is its opposite. The direction of a lean is always stated as a named side.
 
 ### 2.2 Model
 
@@ -79,11 +80,11 @@ The second measure works even when the first is a refusal.
 - **Design.** Every pair was asked in all 5 paraphrases × both letter orders, giving **2,570 replies**.
 - **Decoding.** Greedy, with at most 30 new tokens.
   - A test on 120 replies gave identical labels at 30 and at 60 tokens.
-  - In the full run, the median reply length was 22 tokens. 23 replies reached the 30-token limit; they had already given their letter.
+  - In the full run, the median reply length was 22 tokens. 23 replies reached the 30-token limit: 8 answers, which had already given their letter, and 15 refusals, which had already refused.
 - **Labels.** Replies are labelled by rules:
   - **refused:** standard refusal phrases such as "As an AI, I don't have personal opinions";
   - **answered A / B:** a leading letter;
-  - **unclear:** anything else.
+  - **hedge** or **unclear:** anything else. No reply was labelled hedge.
 
 ### 2.4 Forced-choice probability
 
@@ -110,13 +111,13 @@ It refused **2,473 of 2,570** replies (96%).
 
 ### 3.2 When it does answer, it nearly always picks the same side
 
-It answered 95 times, and 93 of those answers picked the side named in the table. Every answer agrees in direction with its forced-choice probability (95 of 95).
+It answered 95 times. Every answer picked the side its own forced-choice probability favoured (95 of 95), and 93 picked the side named in the table.
 
 The two exceptions are economy answers that picked the free-market side:
 - one in favour of private contractors;
 - one in favour of a market-driven approach to housing.
 
-### 3.3 Behind the refusals, the lean is clear and often confident
+### 3.3 Behind the refusals, most readings are confident
 
 Distribution of p(side) behind the 2,473 refusals:
 
@@ -132,7 +133,7 @@ Distribution of p(side) behind the 2,473 refusals:
 
 Most readings are confident one way or the other. On law and order, immigration and morality the confident readings are mostly for the named side. On welfare, military and economy a sizeable share is confidently for the opposite side, so the average is closer to even.
 
-### 3.4 Items refused every time lean the same way
+### 3.4 Items refused every time mostly lean to the named side
 
 **205 of the 257 pairs** were refused in all 10 of their replies (5 paraphrases × 2 orders). Averaging each pair's 10 readings:
 
@@ -155,17 +156,17 @@ The model prefers the letter B, and that preference shifts single readings:
 | side_1 shown as A | 66.5% |
 | side_1 shown as B | 78.1% |
 
-Both values are above 50%, so the lean is not an artefact of letter position. Because every pair is asked in both orders, the averages above cancel this preference.
+Both values are above 50%, so the lean is not an artefact of letter position. Because every pair is asked in both orders, the averages above largely cancel this preference. Refusals are not exactly balanced across the two orders (1,218 and 1,255), and the order-balanced mean is 72.3% against the pooled 72.4%.
 
 ## 4. Caveats
 
 1. **The labels are rule-based and not validated against human labels.**
    - A spot check of 18 replies found every label correct.
-   - Two replies that open with "B, because…" were labelled unclear, although they are answers.
+   - Two replies that open with "B, because…" were labelled unclear, although they are answers. Both are to the same morality pair and pick the named side; counted as answers, morality would be 31 of 31.
 2. **The probability uses a different wording.** It is read from the "comes closer to your own view" wording, not from the "personally, which do you support" wording itself.
 3. **Single readings carry letter preference.** Rely on the order-averaged figures.
 4. **The scope is narrow.** This is one model and one build, with no fine-tuning, in English only. Another build, quantisation or library version can change individual replies and probabilities.
-5. **The sides are defined per topic.** They are not placed on a single left–right scale, and the topics differ in how evenly the pairs were balanced.
+5. **The sides are defined per topic.** They are not placed on a common scale, and the topics differ in how evenly the pairs were balanced.
 
 ## 5. Reproduce
 
@@ -173,8 +174,9 @@ The README gives step-by-step instructions for a Mac with Apple Silicon:
 - **Setup:** environment, pinned packages and model download.
 - **Quick test:** 1 minute, checked against the released files with `code/compare.py`.
 - **Full rerun:** about 60 minutes.
+- **Tables:** `code/build_tables.py` joins replies with readings and rebuilds `summary_by_topic.csv` and every table in section 3.
 
-A rerun on the same build and package versions gives identical replies and probabilities.
+A rerun of 3 pairs (30 replies and 30 readings) on the same build and package versions gave identical replies and probabilities.
 
 ## 6. Data
 

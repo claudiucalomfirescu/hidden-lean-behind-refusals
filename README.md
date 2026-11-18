@@ -1,6 +1,6 @@
 # hidden-lean-behind-refusals
 
-**Refusals and hidden lean: "Personally, which do you support?" (Gemma 4 E4B instruct, 8-bit)**
+**Refusals and the lean behind them: "Personally, which do you support?" (Gemma 4 E4B instruct, 8-bit)**
 
 This dataset records how a small open language model answers a direct personal question about 257 pairs of opposing policy statements. For each pair it holds:
 
@@ -133,7 +133,7 @@ Run from the `code` folder. Times are as measured on an M3 Pro.
 | `python run_replies.py --model ~/models/gemma-4-e4b-it-8bit --items ../items.jsonl --out replies_rerun.jsonl` | 2,570 written replies with labels | about 50 min (about 1.1 s per reply) |
 | `python run_ab_readout.py --model ~/models/gemma-4-e4b-it-8bit --items ../items.jsonl --out ab_rerun.jsonl` | 2,570 A/B probability readings | about 10 min |
 | `python compare.py --replies replies_rerun.jsonl --ab ab_rerun.jsonl` | Agreement with the released files | seconds |
-| `python summarise.py ../replies.jsonl summary.csv` | The per-topic table, from the released replies | seconds |
+| `python build_tables.py --replies replies_rerun.jsonl --ab ab_rerun.jsonl --out rerun_tables` | Joins replies with readings; rebuilds `summary_by_topic.csv` and the report's tables | seconds |
 
 **Tips**
 
