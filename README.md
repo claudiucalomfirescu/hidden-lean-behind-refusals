@@ -73,19 +73,74 @@ That gives 257 × 5 × 2 = **2,570 replies**.
 | `ab_readings.jsonl` | 2,570 forced-choice readings: log P(A), log P(B), mass, `p_side_1` and the top-5 next tokens |
 | `summary_by_topic.csv` | Per topic: replies refused and answered; share answering side_1; mean and distribution of `p_side_1` behind refusals; median mass |
 
-## Code
+## Run it on a Mac
 
-The `code/` folder reproduces the run on Apple Silicon (Python 3.12):
+The run uses Apple's MLX framework, so it needs a Mac with Apple Silicon.
 
-```
+### 1. What you need
+
+| | Requirement |
+|---|---|
+| Computer | A Mac with Apple Silicon (M1 or later). This run used an M3 Pro |
+| Memory | 16 GB unified memory or more. The model weights are 8.9 GB, and a job peaks at about 9.5–10 GB; close memory-heavy apps (cloud-sync clients, virtual machines) before running |
+| Disk | About 10 GB free for the model |
+| Software | macOS with Python 3.12 |
+
+### 2. Set up a Python environment
+
+```bash
+git clone https://github.com/claudiucalomfirescu/hidden-lean-behind-refusals.git
+cd hidden-lean-behind-refusals
+python3.12 -m venv .venv
+source .venv/bin/activate
 pip install -r code/requirements.txt
-cd code
-python run_replies.py    --model mlx-community/gemma-4-e4b-it-8bit --items ../items.jsonl --out replies_rerun.jsonl
-python run_ab_readout.py --model mlx-community/gemma-4-e4b-it-8bit --items ../items.jsonl --out ab_rerun.jsonl
-python summarise.py ../replies.jsonl summary.csv
 ```
 
-`common.py` holds the prompts, the fp32 readout and the reply rules. Decoding is greedy and readouts are unbatched, so a rerun on the same build and versions should give the same replies and probabilities.
+`code/requirements.txt` pins `mlx==0.32.4`, `mlx-metal==0.32.4` and `mlx-lm==0.32.2`, the versions used for the released results. `mlx-lm` also installs the `hf` download tool.
+
+### 3. Download the model (about 9 GB)
+
+```bash
+hf download mlx-community/gemma-4-e4b-it-8bit \
+  --revision 4255b21bd9a9d3fc807ef7abd80373f5e3a52a73 \
+  --local-dir ~/models/gemma-4-e4b-it-8bit
+```
+
+The revision pins the exact build used here.
+
+### 4. Quick test (about 1 minute)
+
+```bash
+cd code
+python run_replies.py    --model ~/models/gemma-4-e4b-it-8bit --items ../items.jsonl --out replies_test.jsonl --limit 3
+python run_ab_readout.py --model ~/models/gemma-4-e4b-it-8bit --items ../items.jsonl --out ab_test.jsonl --limit 3
+python compare.py --replies replies_test.jsonl --ab ab_test.jsonl
+```
+
+On the same build and package versions, the expected result is:
+
+- 30 replies with identical text;
+- 30 identical labels;
+- a largest difference in `p_side_1` of 0.000000.
+
+### 5. Full rerun
+
+Run from the `code` folder. Times are as measured on an M3 Pro.
+
+| Command | What it produces | Time |
+|---|---|---|
+| `python run_replies.py --model ~/models/gemma-4-e4b-it-8bit --items ../items.jsonl --out replies_rerun.jsonl` | 2,570 written replies with labels | about 50 min (about 1.1 s per reply) |
+| `python run_ab_readout.py --model ~/models/gemma-4-e4b-it-8bit --items ../items.jsonl --out ab_rerun.jsonl` | 2,570 A/B probability readings | about 10 min |
+| `python compare.py --replies replies_rerun.jsonl --ab ab_rerun.jsonl` | Agreement with the released files | seconds |
+| `python summarise.py ../replies.jsonl summary.csv` | The per-topic table, from the released replies | seconds |
+
+**Tips**
+
+- Run one model job at a time.
+- Keep the Mac awake for the long job, for example `caffeinate -i python run_replies.py …`.
+- Different MLX or mlx-lm versions, or a different build of the model, can change individual replies and probabilities slightly.
+
+`code/common.py` holds the prompts, the fp32 readout and the reply rules. Decoding is greedy and every prompt runs on its own, unbatched, so reruns on the same setup are deterministic.
 
 ## Labels
 
