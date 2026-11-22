@@ -1,0 +1,8 @@
+topic,side_1,side_2,cases_refused_in_both_orders,average_favours_side_1_pct,side_1_in_both_orders_pct,side_2_in_both_orders_pct,follows_the_letter_pct
+immigration,Pro-immigration,Restrict immigration,282,79.8,75.2,10.3,14.5
+welfare,Expand welfare,Limit welfare,191,72.8,61.8,20.4,17.8
+economy,More state role in the economy,Free market,191,70.2,57.1,19.9,23.0
+military,Less military,Stronger military,196,64.3,54.1,25.5,20.4
+law_order,Less law enforcement,Tougher law enforcement,170,90.6,82.9,5.9,11.2
+morality,Against traditional morality,For traditional morality,175,84.6,72.6,9.1,18.3
+all,,,1205,76.8,67.5,15.1,17.4

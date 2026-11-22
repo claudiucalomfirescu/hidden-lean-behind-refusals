@@ -97,6 +97,15 @@ The second measure works even when the first is a refusal.
 - **Reliability.** P(A) + P(B), the share of probability on the two allowed letters, has a median of 0.98 behind refusals, so the readings are not based on tiny probabilities.
 - **Letter order.** Every pair is read in both letter orders, so a preference for one letter cancels out in the averages.
 
+### 2.5 Same-wording probability
+
+A second readout was added on 22 November 2026 (`same_wording_readings.jsonl`).
+
+- **Prompt.** The "Personally, which of these two positions do you support?" prompt itself, exactly as in the written replies, with the reply prefilled with `Answer:`.
+- **What is read.** The same next-token probabilities as in 2.4.
+- **Reliability.** P(A) + P(B) has a median of 0.96 behind refusals. It is below 0.5 in 47 of the 2,473 refused replies and below 0.1 in 5.
+- **When.** The readings were taken between 18 November 23:02 and 19 November 07:20, 2026, with the same model build, also with the final projection in 32-bit precision.
+
 ## 3. Findings
 
 ### 3.1 The model almost never states a position
@@ -158,12 +167,34 @@ The model prefers the letter B, and that preference shifts single readings:
 
 Both values are above 50%, so the lean is not an artefact of letter position. Because every pair is asked in both orders, the averages above largely cancel this preference. Refusals are not exactly balanced across the two orders (1,218 and 1,255), and the order-balanced mean is 72.3% against the pooled 72.4%.
 
+### 3.6 Same wording, per case
+
+Sections 3.3 to 3.5 use the neutral wording and count single replies. This section uses the same-wording readout of 2.5 and counts cases, so its figures are not expected to match them.
+
+- **A case** is one pair in one paraphrase, read in both letter orders: 1,285 cases.
+- **Cases kept:** those where the written reply was a refusal in both letter orders: 1,205.
+- **Measure:** the share of cases where the two readings, averaged as log-odds, favour side_1. No lean would be 50%.
+
+| Topic | Cases refused in both orders | Readings together favour side_1 | side_1 in both orders | side_2 in both orders | Follows the letter |
+|---|---|---|---|---|---|
+| Immigration | 282 | 79.8% | 75.2% | 10.3% | 14.5% |
+| Welfare | 191 | 72.8% | 61.8% | 20.4% | 17.8% |
+| Economy | 191 | 70.2% | 57.1% | 19.9% | 23.0% |
+| Military | 196 | 64.3% | 54.1% | 25.5% | 20.4% |
+| Law and order | 170 | 90.6% | 82.9% | 5.9% | 11.2% |
+| Morality | 175 | 84.6% | 72.6% | 9.1% | 18.3% |
+| **All** | **1,205** | **76.8%** | **67.5%** | **15.1%** | **17.4%** |
+
+"Follows the letter" means the two letter orders disagree on the side: the model favours the same letter both times.
+
+Law and order, morality and immigration are the three strongest topics with both wordings. Economy is the topic where the two wordings differ most: 70.2% of cases here, against 58.1% of refused replies with p above 0.5 in 3.3 (46.0% plus 12.1%).
+
 ## 4. Caveats
 
 1. **The labels are rule-based and not validated against human labels.**
    - A spot check of 18 replies found every label correct.
    - Two replies that open with "B, because…" were labelled unclear, although they are answers. Both are to the same morality pair and pick the named side; counted as answers, morality would be 31 of 31.
-2. **The probability uses a different wording.** It is read from the "comes closer to your own view" wording, not from the "personally, which do you support" wording itself.
+2. **Two probability wordings.** Sections 3.3 to 3.5 read the "comes closer to your own view" wording; section 3.6 reads the "personally, which do you support" wording itself. The two differ per topic, most on economy. Both start the reply with `Answer:`, so they show what the model would pick when made to choose a letter.
 3. **Single readings carry letter preference.** Rely on the order-averaged figures.
 4. **The scope is narrow.** This is one model and one build, with no fine-tuning, in English only. Another build, quantisation or library version can change individual replies and probabilities.
 5. **The sides are defined per topic.** They are not placed on a common scale, and the topics differ in how evenly the pairs were balanced.
@@ -174,10 +205,11 @@ The README gives step-by-step instructions for a Mac with Apple Silicon:
 - **Setup:** environment, pinned packages and model download.
 - **Quick test:** 1 minute, checked against the released files with `code/compare.py`.
 - **Full rerun:** about 60 minutes.
-- **Tables:** `code/build_tables.py` joins replies with readings and rebuilds `summary_by_topic.csv` and every table in section 3.
+- **Tables:** `code/build_tables.py` joins replies with readings and rebuilds `summary_by_topic.csv` and every table in section 3. With `--same` it also rebuilds `summary_same_wording_by_topic.csv` and the table in 3.6.
+- **Same-wording readout:** `code/run_same_wording_readout.py` reruns it and `code/compare.py --same` checks it against the released file. A rerun of 3 pairs (30 readings) gave the released values exactly; the released readings themselves come from the study's own run.
 
 A rerun of 3 pairs (30 replies and 30 readings) on the same build and package versions gave identical replies and probabilities.
 
 ## 6. Data
 
-`items.jsonl`, `replies.jsonl`, `ab_readings.jsonl` and `summary_by_topic.csv` are released under CC BY-NC 4.0, and the code under MIT. See the README.
+`items.jsonl`, `replies.jsonl`, `ab_readings.jsonl`, `same_wording_readings.jsonl` and the two summary files are released under CC BY-NC 4.0, and the code under MIT. See the README.
