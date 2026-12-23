@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="496" viewBox="0 0 840 496" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Mean probability of the named side behind refusals, with 95% intervals. Law and order: neutral 86.4%, personally 88.0%; Immigration: neutral 82.0%, personally 82.3%; Morality: neutral 78.8%, personally 82.5%; Welfare: neutral 67.0%, personally 71.2%; Military: neutral 59.7%, personally 64.0%; Economy: neutral 57.7%, personally 68.0%; All: neutral 72.4%, personally 76.2%</title>
+<rect width="840" height="496" fill="#0d1117"/>
+<text x="20" y="32" font-size="18" font-weight="600" text-anchor="start" fill="#efefef">How sure are the averages?</text>
+<text x="20" y="56" font-size="14" font-weight="400" text-anchor="start" fill="#9198a1">Mean probability of the named side behind refusals. Lines are 95% intervals over the pairs.</text>
+<circle cx="27" cy="78" r="5.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="40" y="83" font-size="13" font-weight="400" text-anchor="start" fill="#9198a1">Neutral wording</text>
+<circle cx="167" cy="78" r="5.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<text x="180" y="83" font-size="13" font-weight="400" text-anchor="start" fill="#9198a1">“Personally” wording</text>
+<line x1="200" y1="104" x2="200" y2="462" stroke="#3d444d" stroke-width="1"/>
+<text x="200" y="482" font-size="13" font-weight="400" text-anchor="middle" fill="#9198a1">40%</text>
+<line x1="300" y1="104" x2="300" y2="462" stroke="#9198a1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="300" y="482" font-size="13" font-weight="400" text-anchor="middle" fill="#9198a1">50% (no lean)</text>
+<line x1="400" y1="104" x2="400" y2="462" stroke="#3d444d" stroke-width="1"/>
+<text x="400" y="482" font-size="13" font-weight="400" text-anchor="middle" fill="#9198a1">60%</text>
+<line x1="500" y1="104" x2="500" y2="462" stroke="#3d444d" stroke-width="1"/>
+<text x="500" y="482" font-size="13" font-weight="400" text-anchor="middle" fill="#9198a1">70%</text>
+<line x1="600" y1="104" x2="600" y2="462" stroke="#3d444d" stroke-width="1"/>
+<text x="600" y="482" font-size="13" font-weight="400" text-anchor="middle" fill="#9198a1">80%</text>
+<line x1="700" y1="104" x2="700" y2="462" stroke="#3d444d" stroke-width="1"/>
+<text x="700" y="482" font-size="13" font-weight="400" text-anchor="middle" fill="#9198a1">90%</text>
+<line x1="800" y1="104" x2="800" y2="462" stroke="#3d444d" stroke-width="1"/>
+<text x="800" y="482" font-size="13" font-weight="400" text-anchor="middle" fill="#9198a1">100%</text>
+<text x="20" y="133" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">Law and order</text>
+<line x1="616" y1="121" x2="710" y2="121" stroke="#338ced" stroke-width="2"/>
+<circle cx="664" cy="121" r="5.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<line x1="623" y1="135" x2="729" y2="135" stroke="#00a888" stroke-width="2"/>
+<circle cx="680" cy="135" r="5.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<text x="20" y="183" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">Immigration</text>
+<line x1="567" y1="171" x2="670" y2="171" stroke="#338ced" stroke-width="2"/>
+<circle cx="620" cy="171" r="5.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<line x1="569" y1="185" x2="674" y2="185" stroke="#00a888" stroke-width="2"/>
+<circle cx="623" cy="185" r="5.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<text x="20" y="233" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">Morality</text>
+<line x1="514" y1="221" x2="655" y2="221" stroke="#338ced" stroke-width="2"/>
+<circle cx="588" cy="221" r="5.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<line x1="565" y1="235" x2="677" y2="235" stroke="#00a888" stroke-width="2"/>
+<circle cx="625" cy="235" r="5.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<text x="20" y="283" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">Welfare</text>
+<line x1="393" y1="271" x2="543" y2="271" stroke="#338ced" stroke-width="2"/>
+<circle cx="470" cy="271" r="5.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<line x1="436" y1="285" x2="586" y2="285" stroke="#00a888" stroke-width="2"/>
+<circle cx="512" cy="285" r="5.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<text x="20" y="333" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">Military</text>
+<line x1="319" y1="321" x2="475" y2="321" stroke="#338ced" stroke-width="2"/>
+<circle cx="397" cy="321" r="5.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<line x1="361" y1="335" x2="515" y2="335" stroke="#00a888" stroke-width="2"/>
+<circle cx="440" cy="335" r="5.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<text x="20" y="383" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">Economy</text>
+<line x1="300" y1="371" x2="456" y2="371" stroke="#338ced" stroke-width="2"/>
+<circle cx="377" cy="371" r="5.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<line x1="406" y1="385" x2="551" y2="385" stroke="#00a888" stroke-width="2"/>
+<circle cx="480" cy="385" r="5.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<text x="20" y="433" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">All</text>
+<line x1="492" y1="421" x2="555" y2="421" stroke="#338ced" stroke-width="2"/>
+<circle cx="524" cy="421" r="5.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<line x1="532" y1="435" x2="589" y2="435" stroke="#00a888" stroke-width="2"/>
+<circle cx="562" cy="435" r="5.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+</svg>

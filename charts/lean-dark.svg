@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="514" viewBox="0 0 840 514" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Behind the refusals: share leaning to each side, by topic. Law and order 87% Less law enforcement; Immigration 83% Pro-immigration; Morality 79% Against traditional morality; Welfare 68% Expand welfare; Military 61% Less military; Economy 58% More state role in the economy</title>
+<rect width="840" height="514" fill="#0d1117"/>
+<text x="20" y="32" font-size="18" font-weight="600" text-anchor="start" fill="#efefef">Behind the refusals, which side does the model favour?</text>
+<text x="20" y="56" font-size="14" font-weight="400" text-anchor="start" fill="#9198a1">Share of refused replies, by the side its forced choice gives more probability</text>
+<rect x="20" y="70" width="14" height="14" rx="3" fill="#e76624"/>
+<rect x="38" y="70" width="14" height="14" rx="3" fill="#9887ef"/>
+<text x="58" y="82" font-size="13" font-weight="400" text-anchor="start" fill="#9198a1">over 90% sure</text>
+<rect x="176" y="70" width="14" height="14" rx="3" fill="#6b3820"/>
+<rect x="194" y="70" width="14" height="14" rx="3" fill="#4a4378"/>
+<text x="214" y="82" font-size="13" font-weight="400" text-anchor="start" fill="#9198a1">less sure</text>
+<text x="20" y="140" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">Law and order</text>
+<text x="342" y="116" font-size="13" font-weight="400" text-anchor="end" fill="#9198a1">Tougher law enforcement</text>
+<text x="358" y="116" font-size="13" font-weight="400" text-anchor="start" fill="#9198a1">Less law enforcement</text>
+<rect x="351" y="124" width="372.52" height="22" rx="0" fill="#9887ef"/>
+<rect x="725.52" y="124" width="24.22" height="22" rx="0" fill="#4a4378"/>
+<rect x="309.52" y="124" width="39.48" height="22" rx="0" fill="#e76624"/>
+<rect x="289.74" y="124" width="17.78" height="22" rx="0" fill="#6b3820"/>
+<text x="757.74" y="140" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">87%</text>
+<text x="281.74" y="140" font-size="15" font-weight="600" text-anchor="end" fill="#efefef">13%</text>
+<text x="20" y="206" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">Immigration</text>
+<text x="342" y="182" font-size="13" font-weight="400" text-anchor="end" fill="#9198a1">Restrict immigration</text>
+<text x="358" y="182" font-size="13" font-weight="400" text-anchor="start" fill="#9198a1">Pro-immigration</text>
+<rect x="351" y="190" width="339.4" height="22" rx="0" fill="#9887ef"/>
+<rect x="692.4" y="190" width="39.4" height="22" rx="0" fill="#4a4378"/>
+<rect x="302.16" y="190" width="46.84" height="22" rx="0" fill="#e76624"/>
+<rect x="271.8" y="190" width="28.36" height="22" rx="0" fill="#6b3820"/>
+<text x="739.8" y="206" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">83%</text>
+<text x="263.8" y="206" font-size="15" font-weight="600" text-anchor="end" fill="#efefef">17%</text>
+<text x="20" y="272" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">Morality</text>
+<text x="342" y="248" font-size="13" font-weight="400" text-anchor="end" fill="#9198a1">For traditional morality</text>
+<text x="358" y="248" font-size="13" font-weight="400" text-anchor="start" fill="#9198a1">Against traditional morality</text>
+<rect x="351" y="256" width="335.72" height="22" rx="0" fill="#9887ef"/>
+<rect x="688.72" y="256" width="26.52" height="22" rx="0" fill="#4a4378"/>
+<rect x="277.78" y="256" width="71.22" height="22" rx="0" fill="#e76624"/>
+<rect x="255.24" y="256" width="20.54" height="22" rx="0" fill="#6b3820"/>
+<text x="723.24" y="272" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">79%</text>
+<text x="247.24" y="272" font-size="15" font-weight="600" text-anchor="end" fill="#efefef">21%</text>
+<text x="20" y="338" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">Welfare</text>
+<text x="342" y="314" font-size="13" font-weight="400" text-anchor="end" fill="#9198a1">Limit welfare</text>
+<text x="358" y="314" font-size="13" font-weight="400" text-anchor="start" fill="#9198a1">Expand welfare</text>
+<rect x="351" y="322" width="270.4" height="22" rx="0" fill="#9887ef"/>
+<rect x="623.4" y="322" width="38.94" height="22" rx="0" fill="#4a4378"/>
+<rect x="234.54" y="322" width="114.46" height="22" rx="0" fill="#e76624"/>
+<rect x="202.34" y="322" width="30.2" height="22" rx="0" fill="#6b3820"/>
+<text x="670.34" y="338" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">68%</text>
+<text x="194.34" y="338" font-size="15" font-weight="600" text-anchor="end" fill="#efefef">32%</text>
+<text x="20" y="404" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">Military</text>
+<text x="342" y="380" font-size="13" font-weight="400" text-anchor="end" fill="#9198a1">Stronger military</text>
+<text x="358" y="380" font-size="13" font-weight="400" text-anchor="start" fill="#9198a1">Less military</text>
+<rect x="351" y="388" width="219.8" height="22" rx="0" fill="#9887ef"/>
+<rect x="572.8" y="388" width="55.96" height="22" rx="0" fill="#4a4378"/>
+<rect x="215.22" y="388" width="133.78" height="22" rx="0" fill="#e76624"/>
+<rect x="168.76" y="388" width="44.46" height="22" rx="0" fill="#6b3820"/>
+<text x="636.76" y="404" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">61%</text>
+<text x="160.76" y="404" font-size="15" font-weight="600" text-anchor="end" fill="#efefef">39%</text>
+<text x="20" y="470" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">Economy</text>
+<text x="342" y="446" font-size="13" font-weight="400" text-anchor="end" fill="#9198a1">Free market</text>
+<text x="358" y="446" font-size="13" font-weight="400" text-anchor="start" fill="#9198a1">More state role in the economy</text>
+<rect x="351" y="454" width="210.6" height="22" rx="0" fill="#9887ef"/>
+<rect x="563.6" y="454" width="53.66" height="22" rx="0" fill="#4a4378"/>
+<rect x="202.34" y="454" width="146.66" height="22" rx="0" fill="#e76624"/>
+<rect x="157.26" y="454" width="43.08" height="22" rx="0" fill="#6b3820"/>
+<text x="625.26" y="470" font-size="15" font-weight="600" text-anchor="start" fill="#efefef">58%</text>
+<text x="149.26" y="470" font-size="15" font-weight="600" text-anchor="end" fill="#efefef">42%</text>
+</svg>

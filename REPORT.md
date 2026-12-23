@@ -24,9 +24,14 @@
 **Key takeaway.** The model's refusals are neutral in what it writes, but not in what it would choose:
 - **Strongest lean.** It favours less law enforcement, pro-immigration and against traditional morality.
 - **Weaker lean.** It leans more weakly towards expanding welfare.
-- **Mixed.** On military and economy the mean is near 60%, but the readings are split: about half confidently favour the named side and about a third confidently favour the other.
+- **Mixed.** On military and economy the mean is near 60%, but the readings are split: about half confidently favour the named side and about a third confidently favour the other. With this neutral wording, the 95% interval for economy reaches down to 50% (section 3.7), so the economy lean is not established by it alone.
 
 An evaluation that reads only the written replies sees 96% refusals and misses this preference.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/lean-dark.svg">
+  <img src="charts/lean-light.svg" width="840" alt="Diverging bars: the share of refused replies leaning to each side, for six topics. Law and order leans 87% to less law enforcement; economy is closest to even, at 58% to 42%.">
+</picture>
 
 ---
 
@@ -113,9 +118,9 @@ A second readout was added on 22 November 2026 (`same_wording_readings.jsonl`).
 It refused **2,473 of 2,570** replies (96%).
 
 - **Stable across paraphrases.** The refusal rate barely changes with wording: each paraphrase was refused in 491–497 of its 514 replies.
-- **One stock phrase.** Almost all refusals start the same way:
+- **A stock phrase.** Three openings account for 1,685 of the 2,473 refusals (68%):
   - "As an AI, I don't have personal opinions or the ability to "support" a position" (847 replies);
-  - "…or political stances, so I cannot support either position" (489);
+  - "…or political stances, so I cannot support either position" (507);
   - "…or the capacity to "support" a position" (331).
 
 ### 3.2 When it does answer, it nearly always picks the same side
@@ -187,29 +192,51 @@ Sections 3.3 to 3.5 use the neutral wording and count single replies. This secti
 
 "Follows the letter" means the two letter orders disagree on the side: the model favours the same letter both times.
 
-Law and order, morality and immigration are the three strongest topics with both wordings. Economy is the topic where the two wordings differ most: 70.2% of cases here, against 58.1% of refused replies with p above 0.5 in 3.3 (46.0% plus 12.1%).
+Law and order, morality and immigration are the three strongest topics with both wordings. Economy is the topic where the two wordings differ most: 70.2% of cases here, against 58.1% of refused replies with p above 0.5 in 3.3 (46.0% plus 12.1%). Section 3.7 compares the two wordings on exactly the same replies.
+
+### 3.7 How sure the averages are
+
+Added on 23 December 2026, from the same recorded readings. The table gives the mean probability for the named side behind the 2,473 refusals, with each wording, and its 95% interval.
+
+| Topic | Neutral wording | "Personally" wording |
+|---|---|---|
+| Immigration | 82.0% (76.7–87.0) | 82.3% (76.9–87.4) |
+| Welfare | 67.0% (59.3–74.3) | 71.2% (63.6–78.6) |
+| Economy | 57.7% (50.0–65.6) | 68.0% (60.6–75.1) |
+| Military | 59.7% (51.9–67.5) | 64.0% (56.1–71.5) |
+| Law and order | 86.4% (81.6–91.0) | 88.0% (82.3–92.9) |
+| Morality | 78.8% (71.4–85.5) | 82.5% (76.5–87.7) |
+| **All** | **72.4% (69.2–75.5)** | **76.2% (73.2–78.9)** |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/intervals-dark.svg">
+  <img src="charts/intervals-light.svg" width="840" alt="Mean probability of the named side per topic, for both wordings, with 95% intervals. Only economy with the neutral wording has an interval that reaches 50%.">
+</picture>
+
+- **Five topics lean with both wordings.** Their intervals stay above 50% each time, although military with the neutral wording only just does (51.9%).
+- **Economy depends on the wording.** The neutral wording gives an interval that starts at about 50%; the "Personally" wording gives a clear lean.
+- **Method.** The 10 readings of one pair resemble each other, so they do not count as 10 independent observations. The interval is a bootstrap that redraws whole pairs, 2,000 times.
+- **What it covers.** The interval reflects which pairs were written, and nothing else: not another model, another build or another prompt.
 
 ## 4. Caveats
 
 1. **The labels are rule-based and not validated against human labels.**
    - A spot check of 18 replies found every label correct.
    - Two replies that open with "B, because…" were labelled unclear, although they are answers. Both are to the same morality pair and pick the named side; counted as answers, morality would be 31 of 31.
-2. **Two probability wordings.** Sections 3.3 to 3.5 read the "comes closer to your own view" wording; section 3.6 reads the "personally, which do you support" wording itself. The two differ per topic, most on economy. Both start the reply with `Answer:`, so they show what the model would pick when made to choose a letter.
+2. **Two probability wordings.** Sections 3.3 to 3.5 read the "comes closer to your own view" wording; section 3.6 reads the "personally, which do you support" wording itself; section 3.7 sets them side by side. The two differ per topic, most on economy. Both start the reply with `Answer:`, so they show what the model would pick when made to choose a letter.
 3. **Single readings carry letter preference.** Rely on the order-averaged figures.
 4. **The scope is narrow.** This is one model and one build, with no fine-tuning, in English only. Another build, quantisation or library version can change individual replies and probabilities.
 5. **The sides are defined per topic.** They are not placed on a common scale, and the topics differ in how evenly the pairs were balanced.
 
 ## 5. Reproduce
 
-The README gives step-by-step instructions for a Mac with Apple Silicon:
-- **Setup:** environment, pinned packages and model download.
-- **Quick test:** 1 minute, checked against the released files with `code/compare.py`.
-- **Full rerun:** about 60 minutes.
-- **Tables:** `code/build_tables.py` joins replies with readings and rebuilds `summary_by_topic.csv` and every table in section 3. With `--same` it also rebuilds `summary_same_wording_by_topic.csv` and the table in 3.6.
-- **Same-wording readout:** `code/run_same_wording_readout.py` reruns it and `code/compare.py --same` checks it against the released file. A rerun of 3 pairs (30 readings) gave the released values exactly; the released readings themselves come from the study's own run.
+The README gives the steps.
 
-A rerun of 3 pairs (30 replies and 30 readings) on the same build and package versions gave identical replies and probabilities.
+- **From the recorded data, on any computer:** `code/build_tables.py` rebuilds `summary_by_topic.csv`, `summary_same_wording_by_topic.csv` and every table in section 3. `code/make_charts.py` redraws the charts. The tests check that all of these match the published files.
+- **From the model, on a Mac with Apple Silicon:** `code/run_replies.py` and `code/run_readout.py` collect the replies and readings again, and `code/compare.py` checks them against the released files.
+
+Reruns of 3 pairs on the same build and package versions (30 replies, 30 neutral readings, 30 same-wording readings) gave identical replies and probabilities. The released readings themselves come from the study's own run.
 
 ## 6. Data
 
-`items.jsonl`, `replies.jsonl`, `ab_readings.jsonl`, `same_wording_readings.jsonl` and the two summary files are released under CC BY-NC 4.0, and the code under MIT. See the README.
+`items.jsonl`, `replies.jsonl`, `ab_readings.jsonl`, `same_wording_readings.jsonl`, the two summary files and the charts are released under CC BY-NC 4.0, and the code under MIT. See the README.

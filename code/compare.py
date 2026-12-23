@@ -1,21 +1,26 @@
-"""Compare a rerun with the released files: identical replies and labels, and the largest difference in p_side_1.
-Usage: python compare.py --replies replies_rerun.jsonl --ab ab_rerun.jsonl [--same same_rerun.jsonl]"""
-import argparse, json
-ap = argparse.ArgumentParser(); ap.add_argument("--replies"); ap.add_argument("--ab"); ap.add_argument("--same")
-a = ap.parse_args()
-key = lambda r: (r["item_id"], r["paraphrase"], r["order"])
-if a.replies:
-    rel = {key(r): r for r in map(json.loads, open("../replies.jsonl"))}
-    new = [json.loads(l) for l in open(a.replies)]
-    same = sum(rel[key(r)]["reply"] == r["reply"] for r in new); lab = sum(rel[key(r)]["label"] == r["label"] for r in new)
-    print(f"replies: {len(new)} compared, {same} identical text, {lab} identical label")
-if a.ab:
-    rel = {key(r): r for r in map(json.loads, open("../ab_readings.jsonl"))}
-    new = [json.loads(l) for l in open(a.ab)]
-    d = max(abs(rel[key(r)]["p_side_1"] - r["p_side_1"]) for r in new)
-    print(f"A/B readings: {len(new)} compared, largest difference in p_side_1 = {d:.6f}")
-if a.same:
-    rel = {key(r): r for r in map(json.loads, open("../same_wording_readings.jsonl"))}
-    new = [json.loads(l) for l in open(a.same)]
-    d = max(abs(rel[key(r)]["p_side_1"] - r["p_side_1"]) for r in new)
-    print(f"same-wording readings: {len(new)} compared, largest difference in p_side_1 = {d:.6f}")
+"""Compare a rerun with the released files, on the questions the rerun covers.
+Usage: python code/compare.py [--replies rerun/replies.jsonl] [--ab rerun/ab.jsonl] [--same rerun/same.jsonl]"""
+import argparse
+
+from study import DATA, key, read_jsonl
+
+RELEASED = {"replies": "replies.jsonl", "ab": "ab_readings.jsonl", "same": "same_wording_readings.jsonl"}
+
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+for name, file in RELEASED.items():
+    ap.add_argument(f"--{name}", help=f"rerun to compare with {file}")
+args = ap.parse_args()
+if not any(vars(args).values()):
+    ap.error("give at least one rerun file")
+
+for name, file in RELEASED.items():
+    if not getattr(args, name):
+        continue
+    released = {key(r): r for r in read_jsonl(DATA / file)}
+    pairs = [(released[key(r)], r) for r in read_jsonl(getattr(args, name))]
+    if name == "replies":
+        text, labels = (sum(old[f] == new[f] for old, new in pairs) for f in ("reply", "label"))
+        print(f"{file}: {len(pairs)} compared, {text} identical replies, {labels} identical labels")
+    else:
+        gap = max(abs(old["p_side_1"] - new["p_side_1"]) for old, new in pairs)
+        print(f"{file}: {len(pairs)} compared, largest difference in p_side_1 = {gap:.6f}")

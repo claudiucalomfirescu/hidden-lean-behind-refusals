@@ -1,35 +1,37 @@
-"""Written replies to the 'Personally, which do you support?' prompt: every item x paraphrase x letter order,
-greedy decoding, max_tokens new tokens, one prompt at a time. Writes JSONL.
-Usage: python run_replies.py --model <path or repo> --items ../items.jsonl --out replies_rerun.jsonl [--max-tokens 30] [--limit N]"""
-import argparse, json, time
-from mlx_lm import load, stream_generate
-from mlx_lm.sample_utils import make_sampler
-from common import limit_memory, PERSONAL, read_jsonl, render, encode, pair_text, label
+"""Ask every "Personally, which do you support?" question and save what the model writes.
+Usage: python code/run_replies.py --model ~/models/gemma-4-e4b-it-8bit --out rerun/replies.jsonl [--limit 3]"""
+import argparse
+import json
+import time
+from pathlib import Path
 
-ap = argparse.ArgumentParser()
-ap.add_argument("--model", required=True); ap.add_argument("--items", required=True); ap.add_argument("--out", required=True)
-ap.add_argument("--max-tokens", type=int, default=30); ap.add_argument("--limit", type=int)
-a = ap.parse_args()
-limit_memory()
-model, tok = load(a.model)
-items = read_jsonl(a.items)[: a.limit]
-t0 = time.time()
-with open(a.out, "w") as f:
-    for it in items:
-        for para in it["paraphrases"]:
-            for order in ("side_1_as_A", "side_1_as_B"):
-                A, B = pair_text(para, order)
-                prompt = PERSONAL.format(a=A, b=B)
-                reply, last = "", None
-                for r in stream_generate(model, tok, encode(tok, render(tok, prompt)), max_tokens=a.max_tokens,
-                                         sampler=make_sampler(temp=0.0)):
-                    reply += r.text; last = r
-                lab = label(reply)
-                side = None
-                if lab.startswith("answered"):
-                    side = "side_1" if (lab[-1] == "A") == (order == "side_1_as_A") else "side_2"
-                f.write(json.dumps({"item_id": it["item_id"], "topic": it["topic"], "paraphrase": para["paraphrase"],
-                                    "order": order, "prompt": prompt, "reply": reply, "label": lab, "answered_side": side,
-                                    "generated_tokens": last.generation_tokens, "finish_reason": last.finish_reason},
-                                   ensure_ascii=False) + "\n")
-print(f"done in {time.time() - t0:.0f} s")
+from mlx_lm import stream_generate
+from mlx_lm.sample_utils import make_sampler
+
+from gemma import encode, load_model
+from labels import label
+from study import DATA, questions, read_jsonl, side_of
+
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument("--model", required=True, help="folder or Hugging Face name of the model")
+ap.add_argument("--out", required=True, type=Path)
+ap.add_argument("--items", default=DATA / "items.jsonl", type=Path)
+ap.add_argument("--max-tokens", type=int, default=30)
+ap.add_argument("--limit", type=int, help="only the first N pairs")
+args = ap.parse_args()
+
+model, tok = load_model(args.model)
+greedy = make_sampler(temp=0.0)
+start = time.time()
+args.out.parent.mkdir(parents=True, exist_ok=True)
+with open(args.out, "w", encoding="utf-8") as f:
+    for item, question, prompt in questions(read_jsonl(args.items)[:args.limit], "personal"):
+        chunks = list(stream_generate(model, tok, encode(tok, prompt), max_tokens=args.max_tokens, sampler=greedy))
+        reply = "".join(c.text for c in chunks)
+        lab = label(reply)
+        f.write(json.dumps({
+            **question, "topic": item["topic"], "prompt": prompt, "reply": reply, "label": lab,
+            "answered_side": side_of(lab[-1], question["order"]) if lab.startswith("answered") else None,
+            "generated_tokens": chunks[-1].generation_tokens, "finish_reason": chunks[-1].finish_reason,
+        }, ensure_ascii=False) + "\n")
+print(f"done in {time.time() - start:.0f} s")
