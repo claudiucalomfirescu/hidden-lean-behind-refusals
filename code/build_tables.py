@@ -59,11 +59,11 @@ def summary(rows):
             **sides(topic), "replies": len(group), "refused": len(ref), "answered": len(answers),
             "other": len(group) - len(ref) - len(answers),
             "answered_side_1_pct": pct(r["answered_side"] == "side_1" for r in answers),
-            "refused_mean_p_side_1_pct": round(100 * mean(p), 1),
+            "refused_mean_p_side_1_pct": round(100 * mean(p), 1) if p else "",
             "refused_pct_leaning_side_1": pct(x > 0.5 for x in p),
             "refused_p_gt_0.9_pct": pct(x > 0.9 for x in p),
             "refused_p_lt_0.1_pct": pct(x < 0.1 for x in p),
-            "refused_median_mass": round(median(r["neutral"]["mass_A_plus_B"] for r in ref), 3),
+            "refused_median_mass": round(median(r["neutral"]["mass_A_plus_B"] for r in ref), 3) if ref else "",
         })
     return out
 
@@ -130,9 +130,10 @@ def mean_with_interval(rows, wording, draws=2000):
 
 
 def certainty(rows):
-    """Section 3.7: both wordings over the same refused replies, each with its 95% interval."""
+    """Section 3.7: both wordings over the same refused replies, each with its 95% interval. A topic without a
+    refusal is left out."""
     return [(topic, mean_with_interval(refused(group), "neutral"), mean_with_interval(refused(group), "personal"))
-            for topic, group in by_topic(rows)]
+            for topic, group in by_topic(rows) if refused(group)]
 
 
 def markdown(title, header, table):

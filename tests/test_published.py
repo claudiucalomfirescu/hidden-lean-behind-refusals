@@ -106,5 +106,14 @@ class PublishedResults(unittest.TestCase):
         return "| " + " | ".join([TOPICS[topic][0] if topic in TOPICS else "All", *cells]) + " |"
 
 
+class YourOwnRun(unittest.TestCase):
+    def test_a_topic_the_model_never_refused(self):
+        rows = [{**r, "label": "answered_A"} if r["topic"] == "economy" else r for r in ROWS]
+        economy = next(r for r in tables.summary(rows) if r["topic"] == "economy")
+        self.assertEqual((economy["refused"], economy["refused_mean_p_side_1_pct"]), (0, ""))
+        self.assertNotIn("economy", [topic for topic, *_ in tables.certainty(rows)])
+        self.assertTrue(all(tables.report_tables(rows)))
+
+
 if __name__ == "__main__":
     unittest.main()
